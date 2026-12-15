@@ -1,0 +1,18 @@
+name: Feature request
+description: Suggest a capability, Spring AI integration, or CLI improvement
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What workflow or pain point would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: How should Tau behave from a user or configuration perspective?
+    validations:
+      required: true

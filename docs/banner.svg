@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Tau: Terminal AI Coding Agent for Java 25, Spring Boot 4.2, Spring AI 2.1, and GraalVM Native Image">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1018"/>
+      <stop offset="55%" stop-color="#111a26"/>
+      <stop offset="100%" stop-color="#0e1720"/>
+    </linearGradient>
+    <linearGradient id="springGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6db33f"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <radialGradient id="orb" cx="18%" cy="50%" r="36%">
+      <stop offset="0%" stop-color="#6db33f" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#6db33f" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1e293b" stroke-width="1" opacity="0.45"/>
+    </pattern>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1200" height="320" rx="18" fill="url(#bg)"/>
+  <rect width="1200" height="320" rx="18" fill="url(#grid)"/>
+  <rect width="1200" height="320" rx="18" fill="url(#orb)"/>
+  <rect x="1" y="1" width="1198" height="318" rx="17" fill="none" stroke="#243244" stroke-width="1.5"/>
+
+  <!-- Top terminal chrome bar -->
+  <rect x="1" y="1" width="1198" height="38" rx="17" fill="#0f1722" opacity="0.9"/>
+  <rect x="1" y="22" width="1198" height="17" fill="#0f1722" opacity="0.9"/>
+  <line x1="1" y1="39" x2="1199" y2="39" stroke="#1e2b3c" stroke-width="1"/>
+  <circle cx="28" cy="20" r="5.5" fill="#ef4444" opacity="0.85"/>
+  <circle cx="48" cy="20" r="5.5" fill="#f59e0b" opacity="0.85"/>
+  <circle cx="68" cy="20" r="5.5" fill="#6db33f" opacity="0.9"/>
+  <text x="600" y="24" text-anchor="middle" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13">tau | ~/workspace (Java 25 · Spring AI 2.1 · Native Image)</text>
+
+  <!-- Left geometric Tau emblem -->
+  <g transform="translate(84, 88)">
+    <rect x="0" y="0" width="144" height="144" rx="26" fill="#0d1520" stroke="#243548" stroke-width="2"/>
+    <rect x="8" y="8" width="128" height="128" rx="20" fill="none" stroke="url(#springGlow)" stroke-width="1.5" opacity="0.35"/>
+    <!-- Prompt chevron -->
+    <path d="M 28 52 L 46 68 L 28 84" fill="none" stroke="#38bdf8" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Tau glyph -->
+    <path d="M 56 44 H 116" fill="none" stroke="#6db33f" stroke-width="11" stroke-linecap="round"/>
+    <path d="M 86 44 V 96 C 86 106 93 111 103 111 H 110" fill="none" stroke="#6db33f" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Live cursor dot -->
+    <circle cx="114" cy="111" r="4.5" fill="#38bdf8"/>
+  </g>
+
+  <!-- Title and tagline -->
+  <text x="272" y="138" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="60" font-weight="700" letter-spacing="-1">Tau</text>
+  <text x="388" y="138" fill="#6db33f" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="30" font-weight="600">tau</text>
+
+  <text x="274" y="182" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="400">Terminal AI Coding Agent in Pure Java 25 and Spring AI 2.1</text>
+
+  <!-- Feature pills -->
+  <g transform="translate(274, 210)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5">
+    <rect x="0" y="0" width="136" height="32" rx="8" fill="#13221a" stroke="#6db33f" stroke-opacity="0.55"/>
+    <text x="68" y="21" text-anchor="middle" fill="#86efac">Spring AI 2.1</text>
+
+    <rect x="148" y="0" width="166" height="32" rx="8" fill="#111f2e" stroke="#38bdf8" stroke-opacity="0.45"/>
+    <text x="231" y="21" text-anchor="middle" fill="#7dd3fc">Spring AI Agent</text>
+
+    <rect x="326" y="0" width="124" height="32" rx="8" fill="#172030" stroke="#475569"/>
+    <text x="388" y="21" text-anchor="middle" fill="#e2e8f0">AGENTS.md</text>
+
+    <rect x="462" y="0" width="136" height="32" rx="8" fill="#172030" stroke="#475569"/>
+    <text x="530" y="21" text-anchor="middle" fill="#e2e8f0">MCP Client</text>
+
+    <rect x="610" y="0" width="150" height="32" rx="8" fill="#172030" stroke="#475569"/>
+    <text x="685" y="21" text-anchor="middle" fill="#e2e8f0">Native Image</text>
+  </g>
+
+  <!-- Subtle bottom status bar -->
+  <text x="274" y="282" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13">● JLine 3 Full-Screen TUI   ● Durable Checkpoints   ● Multi-Model &amp; OAuth2 Gateways   ● Workspace Sandbox</text>
+</svg>

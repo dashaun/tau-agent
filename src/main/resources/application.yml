@@ -1,0 +1,58 @@
+spring:
+  application:
+    name: tau
+  config:
+    import: optional:file:${user.home}/.tau/config.yml
+  main:
+    web-application-type: none
+    banner-mode: off
+  threads:
+    virtual:
+      enabled: true
+  ai:
+    chat:
+      client:
+        tool-calling:
+          enabled: false
+    anthropic:
+      api-key: ${ANTHROPIC_API_KEY:not-set}
+      timeout: 10m
+      chat:
+        model: ${TAU_MODEL:claude-sonnet-4-6}
+        max-tokens: 8192
+        # IMPORTANT: Never set temperature, top-p, or top-k for current Anthropic models.
+
+tau:
+  model: ${TAU_MODEL:claude-sonnet-4-6}
+  max-turns: 0
+  command-timeout-seconds: 30
+  max-output-chars: 10000
+  default-read-lines: 500
+  max-search-matches: 100
+  sessions:
+    dir: ${user.home}/.tau/sessions
+    compaction:
+      enabled: true
+      context-threshold-percent: 70
+      max-turns: 0
+      keep-last-turns: 6
+      max-tokens: 0
+      overlap-size: 2
+      model: ""
+  # Optional Model Context Protocol servers. Tools are exposed with a "<server>_" name
+  # prefix and go through the same approval gating as built-in tools. Transports:
+  # stdio (command/args/env), streamable-http, or sse (url; override with transport).
+  mcp:
+    enabled: true
+    # servers:
+    #   filesystem:
+    #     command: npx
+    #     args: ["-y", "@modelcontextprotocol/server-filesystem", "/tmp"]
+    #   remote:
+    #     url: http://localhost:8080/mcp
+    #     request-timeout: 60s
+
+logging:
+  level:
+    root: ${TAU_LOG_LEVEL:WARN}
+    org.springframework.ai.chat.model.MessageAggregator: ${TAU_LOG_LEVEL:OFF}

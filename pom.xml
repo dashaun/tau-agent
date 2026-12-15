@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.2.0</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>dev.tau</groupId>
+    <artifactId>tau</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+    <name>tau</name>
+    <description>Terminal-based AI coding agent built with Java 25, Spring AI 2.1, AGENTS.md, and GraalVM Native Image</description>
+    <url>https://github.com/dashaun/tau-agent</url>
+
+    <licenses>
+        <license>
+            <name>Apache License, Version 2.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0</url>
+        </license>
+    </licenses>
+
+    <developers>
+        <developer>
+            <id>dashaun</id>
+            <name>DaShaun Carter</name>
+            <url>https://github.com/dashaun</url>
+        </developer>
+    </developers>
+
+    <scm>
+        <url>https://github.com/dashaun/tau-agent</url>
+        <connection>scm:git:https://github.com/dashaun/tau-agent.git</connection>
+        <developerConnection>scm:git:ssh://git@github.com/dashaun/tau-agent.git</developerConnection>
+    </scm>
+
+    <issueManagement>
+        <system>GitHub Issues</system>
+        <url>https://github.com/dashaun/tau-agent/issues</url>
+    </issueManagement>
+
+    <properties>
+        <java.version>25</java.version>
+        <spring-ai.version>2.1.0</spring-ai.version>
+        <spring-ai-agents-md.version>0.1.0</spring-ai-agents-md.version>
+        <jline.version>3.30.17</jline.version>
+    </properties>
+
+    <repositories>
+        <repository>
+            <id>dashaun-maven-public</id>
+            <name>Public Artifact Registry for spring-ai-agents-md</name>
+            <url>https://us-central1-maven.pkg.dev/dashaun-dev/maven-public</url>
+            <releases>
+                <enabled>true</enabled>
+            </releases>
+            <snapshots>
+                <enabled>false</enabled>
+            </snapshots>
+        </repository>
+    </repositories>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.springframework.ai</groupId>
+                <artifactId>spring-ai-bom</artifactId>
+                <version>${spring-ai.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter</artifactId>
+        </dependency>
+
+        <!-- Spring AI Anthropic Model Starter -->
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-starter-model-anthropic</artifactId>
+        </dependency>
+
+        <!-- Spring AI OpenAI Model (supports OpenAI and any OpenAI-compatible API) -->
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-openai</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.experimental.ai</groupId>
+            <artifactId>spring-ai-agent-checkpoint</artifactId>
+            <version>0.8.0</version>
+        </dependency>
+
+        <!-- Spring AI 2.1 Session Memory API -->
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-session</artifactId>
+        </dependency>
+
+        <!-- MCP client: register external MCP servers as tool callbacks -->
+        <!-- MCP client support. Intentionally not the spring-ai-starter-mcp-client starter:
+             Tau manages MCP server connections itself (tau.mcp.*) and does not want the
+             starter's spring.ai.mcp.client.* auto-configuration on the classpath. -->
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-mcp</artifactId>
+        </dependency>
+
+        <!-- AGENTS.md support (https://github.com/dashaun/spring-ai-agents-md) -->
+        <dependency>
+            <groupId>org.springaicommunity</groupId>
+            <artifactId>spring-ai-starter-agents-md</artifactId>
+            <version>${spring-ai-agents-md.version}</version>
+        </dependency>
+
+        <!-- JLine 3 for Terminal UI (FFM provider for Java 25) -->
+        <dependency>
+            <groupId>org.jline</groupId>
+            <artifactId>jline-reader</artifactId>
+            <version>${jline.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.jline</groupId>
+            <artifactId>jline-terminal-ffm</artifactId>
+            <version>${jline.version}</version>
+        </dependency>
+
+        <!-- Test -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>tau</finalName>
+        <plugins>
+            <!-- Keep POM coordinates stable for automated upgrade tools. Only stamp the built CLI. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-antrun-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>tau-version</id>
+                        <phase>process-resources</phase>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                        <configuration>
+                            <target>
+                                <exec executable="${java.home}/bin/java" outputproperty="tau.version"
+                                      logError="true" failonerror="true">
+                                    <arg value="${project.basedir}/.mvn/BuildVersion.java"/>
+                                    <arg value="${project.version}"/>
+                                </exec>
+                                <mkdir dir="${project.build.outputDirectory}/META-INF"/>
+                                <propertyfile file="${project.build.outputDirectory}/META-INF/build-info.properties">
+                                    <entry key="build.version" value="${tau.version}"/>
+                                </propertyfile>
+                                <manifest file="${project.build.directory}/version.mf">
+                                    <attribute name="Implementation-Version" value="${tau.version}"/>
+                                </manifest>
+                            </target>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <configuration>
+                    <archive>
+                        <manifestFile>${project.build.directory}/version.mf</manifestFile>
+                    </archive>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <jvmArguments>--enable-native-access=ALL-UNNAMED</jvmArguments>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.graalvm.buildtools</groupId>
+                <artifactId>native-maven-plugin</artifactId>
+                <configuration>
+                    <imageName>tau</imageName>
+                    <buildArgs>
+                        <buildArg>--enable-native-access=ALL-UNNAMED</buildArg>
+                    </buildArgs>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

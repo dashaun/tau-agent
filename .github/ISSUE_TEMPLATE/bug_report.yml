@@ -1,0 +1,34 @@
+name: Bug report
+description: Report a bug, crash, or native-image issue in Tau
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Run `tau ...`
+        2. Enter prompt / slash command ...
+        3. Observe error ...
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Output of `tau --version`, `java -version`, OS, terminal, and whether you ran on JVM or Native Image.
+      placeholder: "tau 0.1.0, Java 25, macOS 15, Ghostty, native image"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or stack trace
+      render: shell
